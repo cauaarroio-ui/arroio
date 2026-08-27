@@ -1,0 +1,3241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Óptica — A Ciência da Luz</title>
+
+    <meta
+        name="description"
+        content="Uma jornada interativa pela óptica, cores, espelhos, olho humano, fibra óptica e pela bola oficial da Copa do Mundo 2026."
+    >
+
+    <!-- FONTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(70, 120, 255, 0.12), transparent 30%),
+                radial-gradient(circle at 80% 30%, rgba(130, 80, 255, 0.10), transparent 30%),
+                #07111f;
+            color: #edf5ff;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: #62d9ff;
+            color: #06101c;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* =========================================================
+           VARIÁVEIS
+        ========================================================= */
+
+        :root {
+            --bg: #07111f;
+            --bg-2: #0b1829;
+            --card: rgba(15, 32, 53, 0.72);
+            --card-strong: rgba(19, 40, 65, 0.95);
+            --line: rgba(255,255,255,.10);
+
+            --cyan: #58dcff;
+            --blue: #4e8cff;
+            --purple: #9a7cff;
+            --green: #63e6a8;
+            --yellow: #ffd76b;
+            --pink: #ff76c8;
+            --orange: #ff9a62;
+
+            --text: #edf5ff;
+            --muted: #a8bbd1;
+
+            --radius: 24px;
+            --shadow: 0 25px 80px rgba(0,0,0,.28);
+        }
+
+        /* =========================================================
+           FUNDO ANIMADO
+        ========================================================= */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -5;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .18;
+            animation: floatOrb 16s ease-in-out infinite;
+        }
+
+        .orb.one {
+            width: 380px;
+            height: 380px;
+            background: var(--blue);
+            top: -100px;
+            left: -100px;
+        }
+
+        .orb.two {
+            width: 320px;
+            height: 320px;
+            background: var(--purple);
+            right: -100px;
+            top: 25%;
+            animation-delay: -5s;
+        }
+
+        .orb.three {
+            width: 280px;
+            height: 280px;
+            background: var(--cyan);
+            bottom: -100px;
+            left: 35%;
+            animation-delay: -9s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% {
+                transform: translate(0,0) scale(1);
+            }
+
+            50% {
+                transform: translate(40px,-30px) scale(1.12);
+            }
+        }
+
+        #particles {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -4;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           NAVBAR
+        ========================================================= */
+
+        nav {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1180px, calc(100% - 30px));
+            z-index: 1000;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 13px 18px;
+
+            background: rgba(7,17,31,.74);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 18px;
+
+            box-shadow: 0 15px 50px rgba(0,0,0,.25);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            letter-spacing: -.5px;
+        }
+
+        .logo-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+
+            display: grid;
+            place-items: center;
+
+            background:
+                linear-gradient(135deg, var(--cyan), var(--blue), var(--purple));
+
+            box-shadow: 0 0 25px rgba(88,220,255,.25);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 6px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            padding: 8px 11px;
+            border-radius: 10px;
+            color: #aebfd3;
+            font-size: .86rem;
+            transition: .25s ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            background: rgba(255,255,255,.07);
+        }
+
+        .menu-btn {
+            display: none;
+            border: 0;
+            color: white;
+            background: rgba(255,255,255,.07);
+            padding: 9px 11px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            position: relative;
+            padding: 150px 20px 100px;
+        }
+
+        .hero-content {
+            width: min(1150px, 100%);
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+
+            padding: 7px 12px;
+            border: 1px solid rgba(88,220,255,.2);
+            background: rgba(88,220,255,.06);
+            color: var(--cyan);
+
+            border-radius: 100px;
+            font-size: .82rem;
+            margin-bottom: 22px;
+        }
+
+        .eyebrow span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 15px var(--cyan);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Space Grotesk", sans-serif;
+            line-height: 1.08;
+        }
+
+        h1 {
+            font-size: clamp(3.2rem, 8vw, 7rem);
+            letter-spacing: -5px;
+            margin-bottom: 25px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                100deg,
+                #fff,
+                #8feaff 35%,
+                #8ca7ff 65%,
+                #c5a4ff
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 1.12rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            border: 0;
+            padding: 13px 18px;
+            border-radius: 13px;
+            cursor: pointer;
+
+            transition: .25s ease;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            color: #04101c;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(78,140,255,.25);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,.06);
+            color: white;
+            border: 1px solid var(--line);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* =========================================================
+           HERO VISUAL
+        ========================================================= */
+
+        .light-lab {
+            position: relative;
+            width: min(470px, 100%);
+            aspect-ratio: 1;
+            margin: auto;
+        }
+
+        .light-ring {
+            position: absolute;
+            inset: 8%;
+            border: 1px solid rgba(88,220,255,.25);
+            border-radius: 50%;
+            animation: rotate 18s linear infinite;
+        }
+
+        .light-ring::before,
+        .light-ring::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            border: 1px dashed rgba(154,124,255,.25);
+        }
+
+        .light-ring::before {
+            inset: 13%;
+        }
+
+        .light-ring::after {
+            inset: 27%;
+        }
+
+        @keyframes rotate {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .lens {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%);
+
+            width: 150px;
+            height: 230px;
+
+            border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(88,220,255,.03),
+                    rgba(88,220,255,.22),
+                    rgba(255,255,255,.08),
+                    rgba(88,220,255,.20),
+                    rgba(88,220,255,.03)
+                );
+
+            border: 1px solid rgba(88,220,255,.55);
+            box-shadow:
+                inset 0 0 35px rgba(88,220,255,.18),
+                0 0 60px rgba(88,220,255,.12);
+
+            backdrop-filter: blur(4px);
+        }
+
+        .ray {
+            position: absolute;
+            height: 2px;
+            left: 3%;
+            width: 94%;
+            top: 50%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #fff,
+                var(--cyan),
+                #fff,
+                transparent
+            );
+
+            box-shadow: 0 0 20px var(--cyan);
+            transform: rotate(-18deg);
+            animation: rayMove 3s ease-in-out infinite;
+        }
+
+        .ray.two {
+            transform: rotate(18deg);
+            animation-delay: -1s;
+        }
+
+        @keyframes rayMove {
+            0%,100% {
+                opacity: .25;
+                transform: translateX(-20px) rotate(-18deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateX(20px) rotate(-18deg);
+            }
+        }
+
+        /* =========================================================
+           SEÇÕES
+        ========================================================= */
+
+        section {
+            width: min(1180px, calc(100% - 35px));
+            margin: auto;
+            padding: 110px 0;
+        }
+
+        .section-heading {
+            max-width: 780px;
+            margin-bottom: 50px;
+        }
+
+        .section-number {
+            color: var(--cyan);
+            font-family: "Space Grotesk", sans-serif;
+            font-size: .8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: clamp(2.3rem, 5vw, 4.4rem);
+            letter-spacing: -2px;
+            margin-bottom: 18px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        /* =========================================================
+           CARDS
+        ========================================================= */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            padding: 27px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(15px);
+
+            transition:
+                transform .35s ease,
+                border-color .35s ease,
+                background .35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(88,220,255,.25);
+            background: rgba(18,38,62,.85);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            display: grid;
+            place-items: center;
+
+            border-radius: 15px;
+            background: rgba(88,220,255,.08);
+            border: 1px solid rgba(88,220,255,.13);
+
+            font-size: 1.35rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 11px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: .94rem;
+        }
+
+        /* =========================================================
+           DESTAQUE
+        ========================================================= */
+
+        .feature {
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-visual {
+            min-height: 330px;
+            border-radius: var(--radius);
+            background:
+                radial-gradient(circle at center, rgba(88,220,255,.15), transparent 40%),
+                linear-gradient(145deg, rgba(20,48,76,.8), rgba(8,18,31,.9));
+            border: 1px solid var(--line);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-visual::before {
+            content: "";
+            position: absolute;
+            width: 180%;
+            height: 2px;
+            top: 50%;
+            left: -40%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                var(--cyan),
+                white,
+                var(--purple),
+                transparent
+            );
+            box-shadow: 0 0 25px var(--cyan);
+            transform: rotate(-12deg);
+            animation: laser 4s linear infinite;
+        }
+
+        @keyframes laser {
+            0% {
+                transform: translateX(-20%) rotate(-12deg);
+            }
+
+            100% {
+                transform: translateX(20%) rotate(-12deg);
+            }
+        }
+
+        .feature-content {
+            padding: 35px;
+            border-radius: var(--radius);
+            background: var(--card);
+            border: 1px solid var(--line);
+        }
+
+        .feature-content p {
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        /* =========================================================
+           LISTAS
+        ========================================================= */
+
+        .info-list {
+            list-style: none;
+            display: grid;
+            gap: 11px;
+            margin-top: 20px;
+        }
+
+        .info-list li {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            color: #c8d6e6;
+        }
+
+        .info-list li::before {
+            content: "✦";
+            color: var(--cyan);
+            margin-top: 1px;
+        }
+
+        /* =========================================================
+           FÓRMULAS
+        ========================================================= */
+
+        .formula {
+            margin: 25px 0;
+            padding: 25px;
+
+            text-align: center;
+
+            border-radius: 18px;
+            background: #07111e;
+            border: 1px solid rgba(88,220,255,.15);
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: clamp(1.4rem, 3vw, 2.3rem);
+            color: #9ceeff;
+
+            box-shadow: inset 0 0 30px rgba(88,220,255,.03);
+        }
+
+        .formula small {
+            display: block;
+            color: #71869e;
+            font-family: "DM Sans", sans-serif;
+            font-size: .78rem;
+            margin-top: 7px;
+        }
+
+        /* =========================================================
+           ESPELHOS
+        ========================================================= */
+
+        .mirror-lab {
+            margin-top: 30px;
+            padding: 30px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+        }
+
+        .mirror-scene {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,.02),
+                    rgba(255,255,255,.06),
+                    rgba(255,255,255,.02)
+                );
+            border-radius: 18px;
+        }
+
+        .mirror {
+            position: absolute;
+            left: 50%;
+            top: 15%;
+            width: 8px;
+            height: 70%;
+            transform: translateX(-50%);
+
+            background: linear-gradient(
+                180deg,
+                #d5e7ff,
+                #6d849f,
+                #e8f5ff
+            );
+
+            box-shadow: 0 0 20px rgba(255,255,255,.2);
+        }
+
+        .object {
+            position: absolute;
+            left: 25%;
+            bottom: 25%;
+            width: 25px;
+            height: 80px;
+            background: linear-gradient(180deg, var(--cyan), var(--blue));
+            border-radius: 8px 8px 2px 2px;
+            box-shadow: 0 0 25px rgba(88,220,255,.3);
+        }
+
+        .object::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: -18px;
+            transform: translateX(-50%);
+
+            border-left: 13px solid transparent;
+            border-right: 13px solid transparent;
+            border-bottom: 18px solid var(--cyan);
+        }
+
+        .reflection {
+            position: absolute;
+            right: 25%;
+            bottom: 25%;
+            width: 25px;
+            height: 80px;
+            background: linear-gradient(180deg, rgba(154,124,255,.8), rgba(78,140,255,.6));
+            border-radius: 8px 8px 2px 2px;
+            transform: scaleX(-1);
+            opacity: .6;
+        }
+
+        .reflection::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: -18px;
+            transform: translateX(-50%);
+
+            border-left: 13px solid transparent;
+            border-right: 13px solid transparent;
+            border-bottom: 18px solid rgba(154,124,255,.8);
+        }
+
+        .mirror-ray {
+            position: absolute;
+            width: 29%;
+            height: 2px;
+            background: var(--yellow);
+            box-shadow: 0 0 15px var(--yellow);
+            left: 27%;
+            top: 42%;
+            transform: rotate(-17deg);
+        }
+
+        .mirror-ray.two {
+            left: 50%;
+            transform: rotate(17deg);
+        }
+
+        /* =========================================================
+           CORES
+        ========================================================= */
+
+        .spectrum {
+            height: 110px;
+            border-radius: 22px;
+
+            background: linear-gradient(
+                90deg,
+                #e4002b,
+                #ff6a00,
+                #ffe600,
+                #37df65,
+                #00cfff,
+                #3366ff,
+                #8b35ff
+            );
+
+            margin: 30px 0;
+            position: relative;
+
+            box-shadow: 0 15px 45px rgba(70,130,255,.15);
+        }
+
+        .spectrum::after {
+            content: "ESPECTRO DA LUZ VISÍVEL";
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+
+            color: white;
+            text-shadow: 0 2px 15px rgba(0,0,0,.45);
+        }
+
+        .rgb {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 260px;
+            position: relative;
+        }
+
+        .color-ball {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            position: absolute;
+            mix-blend-mode: screen;
+            filter: blur(.2px);
+        }
+
+        .red {
+            background: #ff1f4f;
+            transform: translateX(-65px);
+        }
+
+        .green {
+            background: #2cff75;
+            transform: translateX(65px);
+        }
+
+        .blue {
+            background: #2e8bff;
+            transform: translateY(60px);
+        }
+
+        /* =========================================================
+           OLHO
+        ========================================================= */
+
+        .eye-diagram {
+            width: min(520px, 100%);
+            aspect-ratio: 1.7;
+            margin: 30px auto;
+
+            position: relative;
+            border-radius: 55% 45% 45% 55%;
+            background:
+                radial-gradient(
+                    circle at 70% 50%,
+                    #102c45 0 10%,
+                    #163d59 11% 18%,
+                    transparent 19%
+                ),
+                radial-gradient(
+                    ellipse at 60% 50%,
+                    #c4f3ff,
+                    #74d7f4 45%,
+                    #2c7898 65%,
+                    #12324a 100%
+                );
+
+            border: 3px solid rgba(130,220,255,.45);
+            box-shadow:
+                0 0 50px rgba(88,220,255,.15),
+                inset -20px 0 40px rgba(0,0,0,.2);
+        }
+
+        .eye-label {
+            position: absolute;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: rgba(4,12,22,.8);
+            border: 1px solid rgba(255,255,255,.1);
+            font-size: .75rem;
+            color: #d6e6f7;
+        }
+
+        .cornea-label {
+            left: 4%;
+            top: 25%;
+        }
+
+        .lens-label {
+            left: 43%;
+            top: 18%;
+        }
+
+        .retina-label {
+            right: 3%;
+            top: 72%;
+        }
+
+        .iris-label {
+            right: 20%;
+            top: 26%;
+        }
+
+        /* =========================================================
+           FIBRA
+        ========================================================= */
+
+        .fiber-animation {
+            height: 230px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(20,42,65,.8),
+                    rgba(4,15,27,.95)
+                );
+            border: 1px solid var(--line);
+            position: relative;
+            margin-top: 30px;
+        }
+
+        .fiber-core {
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            width: 90%;
+            height: 25px;
+            transform: translateY(-50%);
+
+            border-radius: 50px;
+
+            background: linear-gradient(
+                180deg,
+                #bff7ff,
+                #31cfff,
+                #6aa8ff
+            );
+
+            box-shadow:
+                0 0 25px rgba(88,220,255,.35),
+                inset 0 0 15px rgba(255,255,255,.35);
+        }
+
+        .light-pulse {
+            position: absolute;
+            top: 50%;
+            left: -10%;
+            width: 70px;
+            height: 9px;
+
+            transform: translateY(-50%);
+
+            border-radius: 50%;
+            background: white;
+
+            box-shadow:
+                0 0 10px white,
+                0 0 25px var(--cyan),
+                0 0 45px var(--blue);
+
+            animation: fiberPulse 3s linear infinite;
+        }
+
+        @keyframes fiberPulse {
+            0% {
+                left: 2%;
+            }
+
+            50% {
+                left: 88%;
+            }
+
+            100% {
+                left: 2%;
+            }
+        }
+
+        /* =========================================================
+           COPA
+        ========================================================= */
+
+        .world-cup {
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,50,80,.13), transparent 25%),
+                radial-gradient(circle at 80% 80%, rgba(60,140,255,.13), transparent 25%),
+                linear-gradient(145deg, #101c34, #07101e);
+
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 35px;
+
+            padding: clamp(30px, 6vw, 70px);
+        }
+
+        .world-cup::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            right: -200px;
+            top: -200px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.07);
+            box-shadow:
+                0 0 0 50px rgba(255,255,255,.015),
+                0 0 0 100px rgba(255,255,255,.012);
+        }
+
+        .ball-stage {
+            display: grid;
+            grid-template-columns: .9fr 1.1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .football {
+            width: min(330px, 80vw);
+            aspect-ratio: 1;
+            margin: auto;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle at 30% 25%,
+                    rgba(255,255,255,.95),
+                    transparent 15%
+                ),
+                conic-gradient(
+                    from 10deg,
+                    #e83c52,
+                    #ec664c,
+                    #2cb9a4,
+                    #2f76d9,
+                    #1e375e,
+                    #efc454,
+                    #e83c52
+                );
+
+            box-shadow:
+                inset -35px -30px 45px rgba(0,0,0,.3),
+                inset 20px 15px 35px rgba(255,255,255,.16),
+                0 25px 80px rgba(0,0,0,.4);
+
+            position: relative;
+            animation: ballFloat 5s ease-in-out infinite;
+        }
+
+        .football::before {
+            content: "";
+            position: absolute;
+            inset: 16%;
+            border-radius: 40%;
+            border: 12px solid rgba(255,255,255,.7);
+            transform: rotate(25deg);
+            opacity: .25;
+        }
+
+        .football::after {
+            content: "TRIONDA";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%,-50%) rotate(-18deg);
+
+            font-family: "Space Grotesk", sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+
+            color: #fff;
+            text-shadow: 0 2px 12px rgba(0,0,0,.45);
+        }
+
+        @keyframes ballFloat {
+            0%,100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+
+            50% {
+                transform: translateY(-16px) rotate(3deg);
+            }
+        }
+
+        .cup-title {
+            font-size: clamp(2.3rem, 5vw, 4.5rem);
+            letter-spacing: -3px;
+            margin-bottom: 20px;
+        }
+
+        .cup-subtitle {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .fact {
+            padding: 18px;
+            border-radius: 16px;
+            background: rgba(255,255,255,.045);
+            border: 1px solid rgba(255,255,255,.07);
+        }
+
+        .fact strong {
+            display: block;
+            font-family: "Space Grotesk", sans-serif;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .fact span {
+            font-size: .85rem;
+            color: #9db0c7;
+        }
+
+        /* =========================================================
+           CURIOSIDADES
+        ========================================================= */
+
+        .curiosity {
+            border-left: 3px solid var(--cyan);
+        }
+
+        .curiosity.yellow {
+            border-left-color: var(--yellow);
+        }
+
+        .curiosity.green {
+            border-left-color: var(--green);
+        }
+
+        .curiosity.pink {
+            border-left-color: var(--pink);
+        }
+
+        /* =========================================================
+           TIMELINE
+        ========================================================= */
+
+        .timeline {
+            position: relative;
+            margin-top: 35px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 18px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(
+                180deg,
+                transparent,
+                var(--cyan),
+                var(--purple),
+                transparent
+            );
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            padding-bottom: 35px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 10px;
+            top: 5px;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+
+            background: var(--bg);
+            border: 3px solid var(--cyan);
+            box-shadow: 0 0 18px rgba(88,220,255,.45);
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 7px;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+        }
+
+        /* =========================================================
+           QUIZ
+        ========================================================= */
+
+        .quiz {
+            background: linear-gradient(
+                135deg,
+                rgba(88,220,255,.08),
+                rgba(154,124,255,.08)
+            );
+
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: var(--radius);
+            padding: 35px;
+        }
+
+        .quiz-question {
+            font-size: 1.25rem;
+            font-family: "Space Grotesk", sans-serif;
+            margin-bottom: 20px;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            text-align: left;
+            padding: 14px 16px;
+            color: #dce8f5;
+            background: rgba(255,255,255,.045);
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 13px;
+            cursor: pointer;
+            transition: .25s ease;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,.09);
+            transform: translateX(4px);
+        }
+
+        .quiz-result {
+            margin-top: 18px;
+            color: var(--cyan);
+            font-weight: 600;
+            min-height: 25px;
+        }
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+            margin-top: 50px;
+            padding: 70px 20px;
+            border-top: 1px solid var(--line);
+            background: rgba(2,8,15,.65);
+        }
+
+        .footer-inner {
+            width: min(1180px,100%);
+            margin: auto;
+
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        footer p {
+            color: #73879d;
+            max-width: 650px;
+        }
+
+        .sources {
+            margin-top: 20px;
+        }
+
+        .sources a {
+            color: var(--cyan);
+            font-size: .9rem;
+        }
+
+        /* =========================================================
+           BOTÃO TOPO
+        ========================================================= */
+
+        #topBtn {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+
+            width: 45px;
+            height: 45px;
+
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.1);
+
+            background: rgba(9,22,37,.8);
+            color: white;
+
+            cursor: pointer;
+            z-index: 100;
+
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+
+            transition: .3s ease;
+        }
+
+        #topBtn.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* =========================================================
+           SCROLL REVEAL
+        ========================================================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition:
+                opacity .8s ease,
+                transform .8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           RESPONSIVO
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .hero-content,
+            .feature,
+            .ball-stage {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding-top: 130px;
+            }
+
+            .hero-content {
+                text-align: center;
+            }
+
+            .hero-description {
+                margin: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .light-lab {
+                margin-top: 20px;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .ball-stage {
+                text-align: center;
+            }
+
+            .facts {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            nav {
+                padding: 10px 12px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+
+                padding: 12px;
+
+                flex-direction: column;
+
+                background: rgba(7,17,31,.96);
+                border: 1px solid var(--line);
+                border-radius: 15px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            h1 {
+                letter-spacing: -3px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .facts {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .eye-diagram {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================
+         FUNDO
+    ========================================================== -->
+
+    <div class="background">
+        <div class="orb one"></div>
+        <div class="orb two"></div>
+        <div class="orb three"></div>
+    </div>
+
+    <canvas id="particles"></canvas>
+
+    <!-- =========================================================
+         NAV
+    ========================================================== -->
+
+    <nav>
+
+        <a href="#inicio" class="logo">
+            <span class="logo-icon">◈</span>
+            ÓPTICA
+        </a>
+
+        <button class="menu-btn" id="menuBtn">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#imagens">Imagens</a></li>
+            <li><a href="#cores">Cores</a></li>
+            <li><a href="#espelhos">Espelhos</a></li>
+            <li><a href="#olho">Olho</a></li>
+            <li><a href="#fibra">Fibra</a></li>
+            <li><a href="#copa">Copa 2026</a></li>
+            <li><a href="#quiz">Quiz</a></li>
+        </ul>
+
+    </nav>
+
+
+    <!-- =========================================================
+         HERO
+    ========================================================== -->
+
+    <header class="hero" id="inicio">
+
+        <div class="hero-content">
+
+            <div>
+
+                <div class="eyebrow">
+                    <span></span>
+                    CIÊNCIA • LUZ • TECNOLOGIA
+                </div>
+
+                <h1>
+                    O universo
+                    <span class="gradient-text">através da luz.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Descubra como a luz forma imagens, cria as cores que enxergamos,
+                    reflete nos espelhos, atravessa o olho humano, viaja por fibras
+                    ópticas e até participa da tecnologia presente no futebol moderno.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#imagens" class="btn btn-primary">
+                        Explorar a óptica →
+                    </a>
+
+                    <a href="#copa" class="btn btn-secondary">
+                        Conhecer a TRIONDA ⚽
+                    </a>
+                </div>
+
+            </div>
+
+
+            <div class="light-lab">
+
+                <div class="light-ring"></div>
+
+                <div class="lens"></div>
+
+                <div class="ray"></div>
+                <div class="ray two"></div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         INTRODUÇÃO
+    ========================================================== -->
+
+    <section class="reveal">
+
+        <div class="section-heading">
+
+            <div class="section-number">
+                00 — Introdução
+            </div>
+
+            <h2>
+                O que é óptica?
+            </h2>
+
+            <p>
+                A óptica é a área da Física dedicada ao estudo da luz,
+                de sua propagação e de sua interação com diferentes materiais.
+                Ela está presente na visão, em câmeras, telescópios,
+                microscópios, lasers, fibras ópticas, telas e inúmeras
+                tecnologias modernas.
+            </p>
+
+        </div>
+
+        <div class="grid">
+
+            <article class="card">
+                <div class="card-icon">☀</div>
+                <h3>Luz</h3>
+                <p>
+                    A luz é uma forma de radiação eletromagnética.
+                    A pequena faixa que nossos olhos detectam é chamada
+                    de espectro visível.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">◉</div>
+                <h3>Imagens</h3>
+                <p>
+                    Lentes e espelhos podem modificar a direção dos raios
+                    luminosos e produzir imagens reais ou virtuais.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Tecnologia</h3>
+                <p>
+                    Os princípios da óptica são utilizados em comunicação,
+                    medicina, astronomia, fotografia, indústria e esporte.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         IMAGENS
+    ========================================================== -->
+
+    <section id="imagens" class="reveal">
+
+        <div class="section-heading">
+
+            <div class="section-number">
+                01 — Uso e formação de imagens
+            </div>
+
+            <h2>
+                Como uma imagem nasce?
+            </h2>
+
+            <p>
+                Quando a luz proveniente de um objeto chega aos nossos olhos
+                ou a um instrumento óptico, os raios luminosos podem ser
+                desviados por reflexão ou refração. A organização desses raios
+                determina a imagem formada.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-visual"></div>
+
+            <div class="feature-content">
+
+                <h3>
+                    Lentes: pequenas peças, grandes transformações
+                </h3>
+
+                <p>
+                    As lentes são objetos transparentes limitados por superfícies
+                    curvas. Elas alteram a direção da luz por causa da refração.
+                </p>
+
+                <ul class="info-list">
+
+                    <li>
+                        <strong>Lentes convergentes:</strong>
+                        aproximam os raios luminosos.
+                    </li>
+
+                    <li>
+                        <strong>Lentes divergentes:</strong>
+                        afastam os raios luminosos.
+                    </li>
+
+                    <li>
+                        Uma imagem pode ser real ou virtual.
+                    </li>
+
+                    <li>
+                        O tamanho da imagem depende da posição do objeto.
+                    </li>
+
+                    <li>
+                        Câmeras, microscópios e telescópios utilizam sistemas
+                        de lentes.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="formula">
+
+            1/f = 1/p + 1/p'
+
+            <small>
+                Equação dos pontos conjugados para uma lente delgada
+            </small>
+
+        </div>
+
+
+        <div class="grid">
+
+            <article class="card">
+                <div class="card-icon">🔍</div>
+                <h3>Lupa</h3>
+                <p>
+                    Uma lupa utiliza uma lente convergente para produzir
+                    uma imagem virtual, direita e ampliada quando o objeto
+                    está próximo da lente.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">📷</div>
+                <h3>Câmeras</h3>
+                <p>
+                    O sistema óptico de uma câmera direciona a luz até o
+                    sensor, onde a informação luminosa é registrada.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🔭</div>
+                <h3>Telescópios</h3>
+                <p>
+                    Telescópios utilizam lentes ou espelhos para coletar
+                    e concentrar a luz proveniente de objetos distantes.
+                </p>
+            </article>
+
+        </div>
+
+
+        <div class="grid" style="margin-top:18px">
+
+            <article class="card curiosity">
+                <h3>Curiosidade</h3>
+                <p>
+                    Em uma câmera simples, a imagem formada no sensor é
+                    real e geralmente invertida. O processamento eletrônico
+                    pode corrigir essa orientação antes de visualizarmos a foto.
+                </p>
+            </article>
+
+            <article class="card curiosity yellow">
+                <h3>Você sabia?</h3>
+                <p>
+                    A refração é responsável por muitos efeitos cotidianos,
+                    como o aparente deslocamento de objetos dentro da água.
+                </p>
+            </article>
+
+            <article class="card curiosity green">
+                <h3>No cotidiano</h3>
+                <p>
+                    Óculos de grau são sistemas ópticos projetados para
+                    compensar determinadas condições de focalização do olho.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         CORES
+    ========================================================== -->
+
+    <section id="cores" class="reveal">
+
+        <div class="section-heading">
+
+            <div class="section-number">
+                02 — Física das cores
+            </div>
+
+            <h2>
+                Por que o mundo tem cores?
+            </h2>
+
+            <p>
+                A cor percebida por nós depende da luz que chega aos olhos.
+                Um objeto pode absorver determinadas frequências e refletir
+                outras. Nosso sistema visual interpreta essa combinação como
+                diferentes cores.
+            </p>
+
+        </div>
+
+
+        <div class="spectrum"></div>
+
+
+        <div class="grid">
+
+            <article class="card">
+                <div class="card-icon">🌈</div>
+
+                <h3>Luz branca</h3>
+
+                <p>
+                    A luz branca pode ser entendida como uma combinação de
+                    diferentes componentes do espectro visível.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">🔴</div>
+
+                <h3>Frequência</h3>
+
+                <p>
+                    Diferentes frequências da luz visível estão associadas
+                    às diferentes cores percebidas pelo sistema visual humano.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">💡</div>
+
+                <h3>Absorção</h3>
+
+                <p>
+                    Materiais podem absorver parte da luz incidente e refletir
+                    ou transmitir outra parte.
+                </p>
+            </article>
+
+        </div>
+
+
+        <div class="feature" style="margin-top:30px">
+
+            <div class="feature-content">
+
+                <h3>
+                    Sistema RGB
+                </h3>
+
+                <p>
+                    Em dispositivos emissores de luz, como monitores,
+                    celulares e televisores, é comum utilizar o modelo RGB:
+                    vermelho, verde e azul.
+                </p>
+
+                <ul class="info-list">
+
+                    <li>
+                        Vermelho + Verde → amarelo
+                    </li>
+
+                    <li>
+                        Verde + Azul → ciano
+                    </li>
+
+                    <li>
+                        Vermelho + Azul → magenta
+                    </li>
+
+                    <li>
+                        Vermelho + Verde + Azul → branco, quando combinados
+                        em intensidades adequadas.
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="card">
+
+                <div class="rgb">
+
+                    <div class="color-ball red"></div>
+                    <div class="color-ball green"></div>
+                    <div class="color-ball blue"></div>
+
+                </div>
+
+                <p style="text-align:center;color:var(--muted)">
+                    Mistura aditiva de luz
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="grid" style="margin-top:30px">
+
+            <article class="card curiosity">
+                <h3>Arco-íris</h3>
+
+                <p>
+                    Gotas de água podem refratar, refletir internamente e
+                    dispersar a luz solar, separando diferentes componentes
+                    da luz visível.
+                </p>
+            </article>
+
+            <article class="card curiosity pink">
+                <h3>Por que o céu é azul?</h3>
+
+                <p>
+                    A atmosfera espalha a luz solar. Os comprimentos de onda
+                    associados ao azul sofrem forte espalhamento, contribuindo
+                    para a aparência azul do céu durante o dia.
+                </p>
+            </article>
+
+            <article class="card curiosity yellow">
+                <h3>Curiosidade</h3>
+
+                <p>
+                    A cor de um objeto não é uma característica totalmente
+                    independente da iluminação: alterar a fonte de luz pode
+                    alterar a aparência das cores.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         ESPELHOS
+    ========================================================== -->
+
+    <section id="espelhos" class="reveal">
+
+        <div class="section-heading">
+
+            <div class="section-number">
+                03 — Espelhos e reflexão
+            </div>
+
+            <h2>
+                A luz também pode voltar.
+            </h2>
+
+            <p>
+                Reflexão acontece quando a luz encontra uma superfície e
+                retorna ao meio de origem. A direção do raio refletido
+                depende da orientação da superfície.
+            </p>
+
+        </div>
+
+
+        <div class="mirror-lab">
+
+            <div class="mirror-scene">
+
+                <div class="object"></div>
+
+                <div class="mirror"></div>
+
+                <div class="reflection"></div>
+
+                <div class="mirror-ray"></div>
+                <div class="mirror-ray two"></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="formula">
+
+            θᵢ = θᵣ
+
+            <small>
+                Ângulo de incidência = ângulo de reflexão
+            </small>
+
+        </div>
+
+
+        <div class="grid">
+
+            <article class="card">
+
+                <div class="card-icon">🪞</div>
+
+                <h3>Espelho plano</h3>
+
+                <p>
+                    Forma uma imagem virtual, direita e de tamanho igual
+                    ao objeto, localizada aparentemente atrás do espelho.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🥄</div>
+
+                <h3>Espelho côncavo</h3>
+
+                <p>
+                    Possui superfície refletora voltada para dentro.
+                    Dependendo da posição do objeto, pode formar imagens
+                    ampliadas, reduzidas, reais ou virtuais.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🚗</div>
+
+                <h3>Espelho convexo</h3>
+
+                <p>
+                    Possui superfície refletora voltada para fora.
+                    Produz campo de visão maior e é utilizado em situações
+                    nas quais é importante observar uma região ampla.
+                </p>
+
+            </article>
+
+        </div>
+
+
+        <div style="margin-top:30px">
+
+            <div class="card">
+
+                <h3>Aplicações da reflexão</h3>
+
+                <ul class="info-list">
+
+                    <li>
+                        Espelhos de veículos
+                    </li>
+
+                    <li>
+                        Periscópios
+                    </li>
+
+                    <li>
+                        Telescópios refletores
+                    </li>
+
+                    <li>
+                        Sistemas de iluminação
+                    </li>
+
+                    <li>
+                        Instrumentos científicos
+                    </li>
+
+                    <li>
+                        Equipamentos médicos
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         OLHO
+    ========================================================== -->
+
+    <section id="olho" class="reveal">
+
+        <div class="section-heading">
+
+            <div class="section-number">
+                04 — Óptica do olho humano
+            </div>
+
+            <h2>
+                Uma câmera biológica.
+            </h2>
+
+            <p>
+                O olho humano é um sistema óptico extremamente sofisticado.
+                A luz atravessa estruturas transparentes, é focalizada pelo
+                cristalino e chega à retina, onde células especializadas
+                transformam a informação luminosa em sinais elétricos.
+            </p>
+
+        </div>
+
+
+        <div class="eye-diagram">
+
+            <span class="eye-label cornea-label">
+                Córnea
+            </span>
+
+            <span class="eye-label lens-label">
+                Cristalino
+            </span>
+
+            <span class="eye-label iris-label">
+                Íris / Pupila
+            </span>
+
+            <span class="eye-label retina-label">
+                Retina
+            </span>
+
+        </div>
+
+
+        <div class="grid">
+
+            <article class="card">
+
+                <div class="card-icon">👁</div>
+
+                <h3>Córnea</h3>
+
+                <p>
+                    É a camada transparente localizada na parte frontal do olho.
+                    Ela participa significativamente da refração da luz.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">◉</div>
+
+                <h3>Íris e pupila</h3>
+
+                <p>
+                    A íris controla a abertura da pupila, regulando a quantidade
+                    de luz que entra no olho.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🔬</div>
+
+                <h3>Cristalino</h3>
+
+                <p>
+                    É uma estrutura transparente e flexível que ajuda a focalizar
+                    a luz sobre a retina.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">⚡</div>
+
+                <h3>Retina</h3>
+
+                <p>
+                    Contém células fotossensíveis que transformam a informação
+                    luminosa em sinais elétricos.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🧠</div>
+
+                <h3>Nervo óptico</h3>
+
+                <p>
+                    Transporta sinais provenientes da retina em direção ao cérebro,
+                    onde a informação visual é processada.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🎯</div>
+
+                <h3>Acomodação</h3>
+
+                <p>
+                    É a capacidade do sistema óptico do olho de alterar sua
+                    focalização para objetos em diferentes distâncias.
+                </p>
+
+            </article>
+
+        </div>
+
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <h3>1. A luz entra</h3>
+
+                <p>
+                    A luz atravessa a córnea e passa pela pupila.
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <h3>2. A luz é focalizada</h3>
+
+                <p>
+                    A córnea e o cristalino contribuem para direcionar os
+                    raios luminosos.
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <h3>3. A imagem chega à retina</h3>
+
+                <p>
+                    A informação luminosa é convertida em sinais elétricos.
+                </p>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <h3>4. O cérebro interpreta</h3>
+
+                <p>
+                    O sistema nervoso processa os sinais e produz nossa
+                    percepção visual.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="grid" style="margin-top:25px">
+
+            <article class="card curiosity">
+
+                <h3>Miopia</h3>
+
+                <p>
+                    A imagem de objetos distantes tende a se formar antes da retina.
+                    Lentes apropriadas podem ajudar a corrigir essa condição.
+                </p>
+
+            </article>
+
+            <article class="card curiosity yellow">
+
+                <h3>Hipermetropia</h3>
+
+                <p>
+                    A focalização tende a ocorrer além da retina em determinadas
+                    condições. Lentes convergentes podem ser utilizadas na correção.
+                </p>
+
+            </article>
+
+            <article class="card curiosity green">
+
+                <h3>Astigmatismo</h3>
+
+                <p>
+                    Está associado a diferenças na curvatura de estruturas ópticas,
+                    podendo produzir diferentes focos para diferentes direções.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         FIBRA
+    ========================================================== -->
+
+    <section id="fibra" class="reveal">
+
+        <div class="section-heading">
+
+            <div class="section-number">
+                05 — Fibra óptica
+            </div>
+
+            <h2>
+                Quando a luz vira informação.
+            </h2>
+
+            <p>
+                A fibra óptica utiliza luz para transmitir informações por
+                longas distâncias. Seu funcionamento está diretamente
+                relacionado ao fenômeno da reflexão interna total.
+            </p>
+
+        </div>
+
+
+        <div class="fiber-animation">
+
+            <div class="fiber-core"></div>
+
+            <div class="light-pulse"></div>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-content">
+
+                <h3>
+                    Reflexão interna total
+                </h3>
+
+                <p>
+                    Quando a luz passa de um meio de maior índice de refração
+                    para outro de menor índice e incide acima do ângulo crítico,
+                    ela pode ser totalmente refletida.
+                </p>
+
+                <ul class="info-list">
+
+                    <li>
+                        O núcleo conduz a luz.
+                    </li>
+
+                    <li>
+                        A casca possui índice de refração menor.
+                    </li>
+
+                    <li>
+                        A luz permanece confinada dentro do núcleo.
+                    </li>
+
+                    <li>
+                        Pulsos luminosos representam dados.
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="feature-content">
+
+                <h3>
+                    Por que fibra óptica?
+                </h3>
+
+                <ul class="info-list">
+
+                    <li>
+                        Alta capacidade de transmissão.
+                    </li>
+
+                    <li>
+                        Baixa perda de sinal em grandes distâncias.
+                    </li>
+
+                    <li>
+                        Menor sensibilidade a interferências eletromagnéticas.
+                    </li>
+
+                    <li>
+                        Utilização em redes de internet.
+                    </li>
+
+                    <li>
+                        Aplicações médicas e industriais.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="grid" style="margin-top:25px">
+
+            <article class="card">
+
+                <div class="card-icon">🌐</div>
+
+                <h3>Internet</h3>
+
+                <p>
+                    Grandes redes de comunicação utilizam cabos de fibra
+                    óptica para transportar enormes quantidades de dados.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🏥</div>
+
+                <h3>Medicina</h3>
+
+                <p>
+                    Fibras podem ser utilizadas em instrumentos ópticos,
+                    incluindo sistemas empregados em procedimentos médicos.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🏭</div>
+
+                <h3>Indústria</h3>
+
+                <p>
+                    Sensores ópticos podem monitorar temperatura, pressão,
+                    deformação e outras grandezas.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         COPA 2026
+    ========================================================== -->
+
+    <section id="copa" class="reveal">
+
+        <div class="world-cup">
+
+            <div class="ball-stage">
+
+                <div>
+
+                    <div class="section-number">
+                        06 — Óptica + tecnologia + futebol
+                    </div>
+
+                    <h2 class="cup-title">
+                        TRIONDA
+                    </h2>
+
+                    <p class="cup-subtitle">
+
+                        A bola oficial da Copa do Mundo FIFA 2026.
+                        Seu design foi desenvolvido para representar a união
+                        de Canadá, México e Estados Unidos, os três países
+                        anfitriões do torneio.
+
+                    </p>
+
+
+                    <div class="facts">
+
+                        <div class="fact">
+
+                            <strong>4 painéis</strong>
+
+                            <span>
+                                Construção com geometria fluida.
+                            </span>
+
+                        </div>
+
+                        <div class="fact">
+
+                            <strong>500 Hz</strong>
+
+                            <span>
+                                Sensor de movimento da Connected Ball Technology.
+                            </span>
+
+                        </div>
+
+                        <div class="fact">
+
+                            <strong>3 países</strong>
+
+                            <span>
+                                Canadá, México e Estados Unidos.
+                            </span>
+
+                        </div>
+
+                        <div class="fact">
+
+                            <strong>3 ondas</strong>
+
+                            <span>
+                                O nome TRIONDA remete a “três ondas”.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <div class="football"></div>
+
+                </div>
+
+            </div>
+
+
+            <div style="margin-top:60px">
+
+                <div class="grid">
+
+                    <article class="card">
+
+                        <div class="card-icon">🇨🇦</div>
+
+                        <h3>Canadá</h3>
+
+                        <p>
+                            Elementos visuais associados ao país aparecem
+                            no design da bola, incluindo a folha de bordo.
+                        </p>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-icon">🇲🇽</div>
+
+                        <h3>México</h3>
+
+                        <p>
+                            O design também incorpora referências visuais
+                            ligadas ao país anfitrião.
+                        </p>
+
+                    </article>
+
+                    <article class="card">
+
+                        <div class="card-icon">🇺🇸</div>
+
+                        <h3>Estados Unidos</h3>
+
+                        <p>
+                            A identidade visual do país é representada
+                            por elementos incorporados à bola.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+
+            <div style="margin-top:25px">
+
+                <div class="feature-content">
+
+                    <h3>
+                        A física por trás da TRIONDA
+                    </h3>
+
+                    <p>
+                        Uma bola de futebol não depende apenas de aparência.
+                        Sua superfície, formato, costuras e distribuição
+                        influenciam seu comportamento aerodinâmico.
+                    </p>
+
+                    <ul class="info-list">
+
+                        <li>
+                            As costuras influenciam a interação da bola com o ar.
+                        </li>
+
+                        <li>
+                            A superfície afeta a interação entre a bola e o pé.
+                        </li>
+
+                        <li>
+                            A rotação altera a trajetória do objeto.
+                        </li>
+
+                        <li>
+                            A velocidade modifica forças aerodinâmicas.
+                        </li>
+
+                        <li>
+                            O formato precisa permanecer estável durante o voo.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div style="margin-top:25px">
+
+                <div class="grid">
+
+                    <article class="card curiosity">
+
+                        <h3>
+                            Tecnologia conectada
+                        </h3>
+
+                        <p>
+                            Segundo a FIFA, a TRIONDA utiliza um sensor de movimento
+                            de 500 Hz capaz de enviar dados precisos sobre o movimento
+                            da bola em tempo real para auxiliar a arbitragem e o VAR.
+                        </p>
+
+                    </article>
+
+                    <article class="card curiosity yellow">
+
+                        <h3>
+                            Superfície
+                        </h3>
+
+                        <p>
+                            Elementos em relevo ajudam a melhorar a aderência
+                            durante chutes e conduções, especialmente em condições
+                            úmidas.
+                        </p>
+
+                    </article>
+
+                    <article class="card curiosity pink">
+
+                        <h3>
+                            TRIONDA FINAL
+                        </h3>
+
+                        <p>
+                            Para os quatro últimos jogos do Mundial de 2026,
+                            foi apresentada a TRIONDA FINAL, com identidade
+                            visual especial em dourado, branco e preto.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         CURIOSIDADES
+    ========================================================== -->
+
+    <section class="reveal">
+
+        <div class="section-heading">
+
+            <div class="section-number">
+                07 — Curiosidades
+            </div>
+
+            <h2>
+                A luz está em praticamente tudo.
+            </h2>
+
+            <p>
+                Alguns exemplos mostram como os conceitos estudados aqui
+                deixam de ser apenas fórmulas e passam a fazer parte da
+                nossa vida cotidiana.
+            </p>
+
+        </div>
+
+
+        <div class="grid">
+
+            <article class="card">
+
+                <div class="card-icon">📱</div>
+
+                <h3>Telas</h3>
+
+                <p>
+                    Smartphones e monitores usam pequenas fontes luminosas
+                    para produzir diferentes cores percebidas pelos nossos olhos.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🚀</div>
+
+                <h3>Astronomia</h3>
+
+                <p>
+                    Grande parte do conhecimento que temos sobre estrelas
+                    e galáxias vem da análise da luz que chega até nós.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🔬</div>
+
+                <h3>Microscópios</h3>
+
+                <p>
+                    Sistemas ópticos permitem ampliar detalhes que não podem
+                    ser distinguidos a olho nu.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🎯</div>
+
+                <h3>Laser</h3>
+
+                <p>
+                    Lasers produzem luz altamente direcionada e possuem
+                    aplicações em comunicação, medicina, indústria e pesquisa.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🌊</div>
+
+                <h3>Água</h3>
+
+                <p>
+                    A mudança de velocidade da luz ao passar entre materiais
+                    diferentes provoca refração.
+                </p>
+
+            </article>
+
+            <article class="card">
+
+                <div class="card-icon">🌌</div>
+
+                <h3>Universo</h3>
+
+                <p>
+                    A luz é uma das principais ferramentas usadas para estudar
+                    a composição e evolução dos objetos cósmicos.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         QUIZ
+    ========================================================== -->
+
+    <section id="quiz" class="reveal">
+
+        <div class="section-heading">
+
+            <div class="section-number">
+                08 — Teste seus conhecimentos
+            </div>
+
+            <h2>
+                Quanto você aprendeu?
+            </h2>
+
+            <p>
+                Responda algumas perguntas rápidas sobre os conceitos
+                apresentados neste site.
+            </p>
+
+        </div>
+
+
+        <div class="quiz">
+
+            <div class="quiz-question">
+                Qual fenômeno permite que a luz permaneça confinada
+                no núcleo de uma fibra óptica?
+            </div>
+
+            <div class="quiz-options">
+
+                <button class="quiz-option" data-correct="false">
+                    A) Difração
+                </button>
+
+                <button class="quiz-option" data-correct="true">
+                    B) Reflexão interna total
+                </button>
+
+                <button class="quiz-option" data-correct="false">
+                    C) Polarização
+                </button>
+
+                <button class="quiz-option" data-correct="false">
+                    D) Absorção total
+                </button>
+
+            </div>
+
+            <div class="quiz-result" id="quizResult"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         CONCLUSÃO
+    ========================================================== -->
+
+    <section class="reveal">
+
+        <div class="feature-content" style="text-align:center;padding:55px">
+
+            <div class="section-number">
+                FIM DA JORNADA
+            </div>
+
+            <h2>
+                A luz conecta tudo.
+            </h2>
+
+            <p style="max-width:750px;margin:20px auto;color:var(--muted)">
+
+                Das lentes que formam imagens aos sinais que percorrem
+                fibras ópticas, dos mecanismos do olho humano às cores
+                presentes em uma bola de futebol, a óptica mostra como
+                fenômenos físicos aparentemente simples podem produzir
+                tecnologias extraordinárias.
+
+            </p>
+
+            <a href="#inicio" class="btn btn-primary">
+                Voltar ao início ↑
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         FOOTER
+    ========================================================== -->
+
+    <footer>
+
+        <div class="footer-inner">
+
+            <div>
+
+                <div class="logo">
+
+                    <span class="logo-icon">◈</span>
+
+                    ÓPTICA
+
+                </div>
+
+                <p style="margin-top:15px">
+
+                    Um projeto educacional sobre luz, óptica,
+                    tecnologia e suas aplicações.
+
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Fontes da seção Copa 2026
+                </h3>
+
+                <div class="sources">
+
+                    <a
+                        href="https://inside.fifa.com/organisation/media-releases/fifa-celebrates-launch-official-match-ball-world-cup-26-trionda"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        FIFA — TRIONDA
+                    </a>
+
+                    <br>
+
+                    <a
+                        href="https://inside.fifa.com/organisation/news/final-four-world-cup-2026-matches-trionda-official-match-ball"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        FIFA — TRIONDA FINAL
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOTÃO TOPO -->
+
+    <button id="topBtn" aria-label="Voltar ao topo">
+        ↑
+    </button>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+    ========================================================== -->
+
+    <script>
+
+        /* =========================================================
+           MENU MOBILE
+        ========================================================== */
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("open");
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("open");
+            });
+
+        });
+
+
+        /* =========================================================
+           SCROLL REVEAL
+        ========================================================== */
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const revealObserver = new IntersectionObserver(
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("active");
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+        });
+
+
+        /* =========================================================
+           BOTÃO TOPO
+        ========================================================== */
+
+        const topBtn = document.getElementById("topBtn");
+
+        window.addEventListener("scroll", () => {
+
+            if (window.scrollY > 500) {
+
+                topBtn.classList.add("visible");
+
+            } else {
+
+                topBtn.classList.remove("visible");
+
+            }
+
+        });
+
+        topBtn.addEventListener("click", () => {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+
+        /* =========================================================
+           PARTÍCULAS
+        ========================================================== */
+
+        const canvas = document.getElementById("particles");
+        const ctx = canvas.getContext("2d");
+
+        let particles = [];
+
+        function resizeCanvas() {
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+
+        resizeCanvas();
+
+
+        function createParticles() {
+
+            particles = [];
+
+            const amount = Math.min(
+                90,
+                Math.floor(window.innerWidth / 14)
+            );
+
+            for (let i = 0; i < amount; i++) {
+
+                particles.push({
+
+                    x: Math.random() * canvas.width,
+
+                    y: Math.random() * canvas.height,
+
+                    radius: Math.random() * 1.7 + .4,
+
+                    speedX:
+                        (Math.random() - .5) * .25,
+
+                    speedY:
+                        (Math.random() - .5) * .25,
+
+                    opacity:
+                        Math.random() * .45 + .1
+
+                });
+
+            }
+
+        }
+
+        createParticles();
+
+
+        function animateParticles() {
+
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+            particles.forEach(p => {
+
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                if (p.x < 0) p.x = canvas.width;
+                if (p.x > canvas.width) p.x = 0;
+
+                if (p.y < 0) p.y = canvas.height;
+                if (p.y > canvas.height) p.y = 0;
+
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    p.x,
+                    p.y,
+                    p.radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fillStyle =
+                    `rgba(130, 210, 255, ${p.opacity})`;
+
+                ctx.fill();
+
+            });
+
+            requestAnimationFrame(animateParticles);
+
+        }
+
+        animateParticles();
+
+
+        /* =========================================================
+           QUIZ
+        ========================================================== */
+
+        const options =
+            document.querySelectorAll(".quiz-option");
+
+        const result =
+            document.getElementById("quizResult");
+
+        options.forEach(option => {
+
+            option.addEventListener("click", () => {
+
+                const correct =
+                    option.dataset.correct === "true";
+
+                options.forEach(button => {
+
+                    button.style.pointerEvents = "none";
+
+                });
+
+
+                if (correct) {
+
+                    option.style.borderColor =
+                        "rgba(99,230,168,.5)";
+
+                    option.style.background =
+                        "rgba(99,230,168,.10)";
+
+                    result.textContent =
+                        "✓ Correto! A reflexão interna total é o princípio fundamental usado para confinar a luz dentro da fibra.";
+
+                } else {
+
+                    option.style.borderColor =
+                        "rgba(255,100,120,.5)";
+
+                    option.style.background =
+                        "rgba(255,100,120,.08)";
+
+                    result.textContent =
+                        "Quase! A resposta correta é B — reflexão interna total.";
+
+                }
+
+            });
+
+        });
+
+
+        /* =========================================================
+           EFEITO 3D DOS CARDS
+        ========================================================== */
+
+        document.querySelectorAll(".card").forEach(card => {
+
+            card.addEventListener("mousemove", event => {
+
+                const rect =
+                    card.getBoundingClientRect();
+
+                const x =
+                    event.clientX - rect.left;
+
+                const y =
+                    event.clientY - rect.top;
+
+                const centerX =
+                    rect.width / 2;
+
+                const centerY =
+                    rect.height / 2;
+
+                const rotateX =
+                    (y - centerY) / 35;
+
+                const rotateY =
+                    (centerX - x) / 35;
+
+                card.style.transform =
+                    `perspective(800px)
+                     rotateX(${rotateX}deg)
+                     rotateY(${rotateY}deg)
+                     translateY(-5px)`;
+
+            });
+
+
+            card.addEventListener("mouseleave", () => {
+
+                card.style.transform =
+                    "";
+
+            });
+
+        });
+
+
+        /* =========================================================
+           PARALLAX SUAVE DO HERO
+        ========================================================== */
+
+        const heroVisual =
+            document.querySelector(".light-lab");
+
+        window.addEventListener("mousemove", event => {
+
+            if (!heroVisual) return;
+
+            const x =
+                (event.clientX / window.innerWidth - .5);
+
+            const y =
+                (event.clientY / window.innerHeight - .5);
+
+            heroVisual.style.transform =
+                `translate(${x * 10}px, ${y * 10}px)`;
+
+        });
+
+    </script>
+
+</body>
+</html>
